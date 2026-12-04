@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Campus Room Availability Checker</title>
+    <style>
+      body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; color: #1f2933; }
+      h1 { font-size: 22px; }
+      label { display: block; margin: 12px 0 4px; font-weight: 600; }
+      input[type="text"], input[type="number"] { width: 100%; padding: 8px; font-size: 15px; box-sizing: border-box; }
+      .row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+      button { margin-top: 16px; padding: 10px 18px; font-size: 15px; background: #2563eb; color: #fff; border: 0; border-radius: 6px; }
+      #result { margin-top: 18px; padding: 12px; border-radius: 6px; min-height: 20px; }
+      .ok { background: #dcfce7; } .busy { background: #fef3c7; } .error { background: #fee2e2; color: #991b1b; }
+      .meta { color: #52606d; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <h1>Smart Campus Room Availability Checker</h1>
+    <p class="meta">Room: <b id="room"></b><br />Existing bookings (fictional): <span id="bookings"></span></p>
+    <form id="form">
+      <label for="now">Current time (HH:MM)</label>
+      <input id="now" type="text" value="09:15" />
+      <label for="start">Start time (HH:MM)</label>
+      <input id="start" type="text" value="12:00" />
+      <label for="duration">Duration (minutes, max 120)</label>
+      <input id="duration" type="number" value="60" />
+      <div class="row"><input id="blocked" type="checkbox" /><label for="blocked" style="margin:0">Room blocked</label></div>
+      <button type="submit">Check availability</button>
+    </form>
+    <div id="result" role="status" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
