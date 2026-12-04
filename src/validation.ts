@@ -33,9 +33,11 @@ export function validateRequest(req: CheckRequest): ValidationError | null {
     return { code: "INVALID_DURATION", message: "Duration must be a whole number of minutes greater than 0." };
   }
   if (duration > MAX_DURATION) {
+    // Echo the value only when it reads well (review comment on PR #3: 1e21 -> "1e+21").
+    const entered = Number.isSafeInteger(duration) ? ` You entered ${duration} minutes.` : "";
     return {
       code: "DURATION_TOO_LONG",
-      message: `Duration must be ${MAX_DURATION} minutes or less. You entered ${duration} minutes.`,
+      message: `Duration must be between 1 and ${MAX_DURATION} minutes.${entered}`,
     };
   }
   if (start + duration > DAY_MINUTES) {
