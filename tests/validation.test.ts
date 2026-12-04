@@ -37,10 +37,15 @@ describe("validateRequest", () => {
 
   it("AC6 / Issue #2: 121 minutes shows a clear message with the limit", () => {
     expect(validateRequest({ start: 720, duration: 121, now })?.message).toBe(
-      "Duration must be 120 minutes or less. You entered 121 minutes.",
+      "Duration must be between 1 and 120 minutes. You entered 121 minutes.",
     );
   });
   it("AC6: message shows the value the user entered", () => {
     expect(validateRequest({ start: 720, duration: 300, now })?.message).toContain("You entered 300 minutes");
+  });
+  it("AC6 / PR #3 review: huge value is not echoed in scientific notation", () => {
+    const msg = validateRequest({ start: 720, duration: 1e21, now })?.message;
+    expect(msg).toBe("Duration must be between 1 and 120 minutes.");
+    expect(msg).not.toContain("e+");
   });
 });
