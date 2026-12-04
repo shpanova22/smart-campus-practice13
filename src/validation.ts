@@ -33,7 +33,10 @@ export function validateRequest(req: CheckRequest): ValidationError | null {
     return { code: "INVALID_DURATION", message: "Duration must be a whole number of minutes greater than 0." };
   }
   if (duration > MAX_DURATION) {
-    return { code: "DURATION_TOO_LONG", message: "Invalid duration." };
+    return {
+      code: "DURATION_TOO_LONG",
+      message: `Duration must be ${MAX_DURATION} minutes or less. You entered ${duration} minutes.`,
+    };
   }
   if (start + duration > DAY_MINUTES) {
     return { code: "INVALID_DURATION", message: "The booking must end before midnight." };
